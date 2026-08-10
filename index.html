@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coordinate Graphing — practice drill</title>
+<style>
+  :root{
+    --paper:#e3ecee;
+    --card:#ffffff;
+    --ink:#122029;
+    --ink-soft:#4a6773;
+    --rule:#b3cbd2;
+    --grid:#c2d9de;
+    --grid-major:#8fb2bb;
+    --axis:#1e3a47;
+    --accent:#c4155a;
+    --accent-soft:#fbdfe9;
+    --ghost:#4a6773;
+    --good:#0a6d5f;
+    --good-soft:#e4f4f0;
+    --bad:#a81f26;
+    --bad-soft:#fdeaea;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(to right,rgba(255,255,255,.55) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(255,255,255,.55) 1px,transparent 1px);
+    background-size:30px 30px;
+    padding:24px 18px 60px;
+    line-height:1.5;
+    font-size:17px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+
+  header.masthead{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:18px;flex-wrap:wrap;
+    border-bottom:3px solid var(--axis);
+    padding-bottom:12px;margin-bottom:20px;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:13px;letter-spacing:.2em;font-weight:700;
+    text-transform:uppercase;color:var(--ink-soft);margin:0 0 3px;
+  }
+  h1{
+    font-family:var(--mono);font-size:clamp(26px,4.4vw,38px);
+    letter-spacing:.01em;font-weight:700;margin:0;
+  }
+  .masthead p.sub{margin:0;font-size:16px;font-weight:500;color:var(--ink-soft);max-width:32ch}
+
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;font-weight:700;
+    text-transform:uppercase;color:var(--ink-soft);
+  }
+  select,button{font-family:var(--sans);font-size:17px;font-weight:600}
+  select{
+    appearance:none;background:var(--card);border:2px solid var(--rule);
+    border-radius:4px;padding:11px 38px 11px 13px;color:var(--ink);cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M0 0h12L6 8z' fill='%234a6773'/></svg>");
+    background-repeat:no-repeat;background-position:right 12px center;
+  }
+  button{
+    border:2px solid var(--axis);background:var(--axis);color:#fff;
+    border-radius:4px;padding:12px 22px;cursor:pointer;font-weight:700;
+    transition:background .12s ease,color .12s ease;
+  }
+  button:hover{background:#0f2932}
+  button.ghost{background:transparent;color:var(--axis);border-color:var(--rule)}
+  button.ghost:hover{background:#e9f2f4}
+  button.primary{background:var(--accent);border-color:var(--accent)}
+  button.primary:hover{background:#a30f4a}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  .board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:20px;align-items:start}
+  @media (max-width:860px){.board{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:2px solid var(--rule);border-radius:5px;box-shadow:0 2px 0 rgba(18,32,41,.08)}
+  .graph{padding:14px 14px 10px}
+  .graph svg{width:100%;aspect-ratio:1/1;display:block;touch-action:manipulation}
+  .graph.clickable svg{cursor:crosshair}
+  .scale-note{
+    margin:8px 2px 2px;font-family:var(--mono);font-size:14px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;
+  }
+  .scale-note .scale{padding:4px 9px;border-radius:3px;border:2px solid transparent;transition:background .35s ease,color .35s ease,border-color .35s ease}
+  .scale-note .scale.flash{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+
+  .panel{padding:18px 18px 20px;display:flex;flex-direction:column;gap:16px}
+  .qcount{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;gap:10px;margin:0}
+  .prompt{font-size:23px;font-weight:600;line-height:1.35;margin:0}
+  .prompt .pt{font-family:var(--mono);font-weight:800;color:var(--accent);font-size:27px}
+
+  .coord-input{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:34px;font-weight:700;color:var(--axis)}
+  .coord-input input{
+    font-family:var(--mono);font-size:30px;font-weight:700;width:100%;min-width:0;
+    padding:12px 8px;text-align:center;color:var(--ink);
+    border:2px solid var(--rule);border-bottom:4px solid var(--axis);
+    border-radius:4px 4px 0 0;background:#f5fafb;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .coord-input input::placeholder{color:#9fb8c0;font-weight:600}
+  .coord-input input:focus{background:#fff;border-bottom-color:var(--accent)}
+  .coord-input input.ok{background:var(--good-soft);border-bottom-color:var(--good);color:var(--good)}
+  .btnrow{display:flex}
+  .btnrow button{flex:1 1 auto;font-size:19px;padding:14px 20px}
+
+  .feedback{
+    font-size:17px;font-weight:500;min-height:60px;padding:12px 14px;border-radius:4px;
+    border-left:6px solid var(--rule);background:#f0f6f7;color:var(--ink-soft);
+  }
+  .feedback.good{border-left-color:var(--good);background:var(--good-soft);color:#07564a}
+  .feedback.bad{border-left-color:var(--bad);background:var(--bad-soft);color:#8b171d}
+  .feedback strong{font-family:var(--mono);font-weight:800}
+  .feedback .kbd{font-family:var(--mono);font-size:14px;font-weight:700;border:2px solid currentColor;border-radius:3px;padding:0 5px;opacity:.8}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--rule);border:2px solid var(--rule);border-radius:4px;overflow:hidden}
+  .stat{background:var(--card);padding:10px 6px;text-align:center}
+  .stat .k{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .stat .v{font-family:var(--mono);font-size:26px;font-weight:800}
+
+  .hint{font-size:15px;font-weight:500;color:var(--ink-soft);margin:0}
+  .hint code{font-family:var(--mono);font-weight:700;background:#e9f2f4;padding:2px 6px;border-radius:3px;color:var(--ink)}
+
+  .review{margin:0;padding:0;list-style:none;font-family:var(--mono);font-size:15px;font-weight:600}
+  .review li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2px dotted var(--rule)}
+  .review li:last-child{border-bottom:0}
+  .review .sc{color:var(--ink-soft);font-weight:700}
+  .review .miss{color:var(--bad)}
+  .review .hit{color:var(--good)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">Read &amp; plot · quadrants I–IV</p>
+      <h1>Coordinate Graphing</h1>
+    </div>
+    <p class="sub">Squares are often worth less than a whole unit. Check the scale before every answer.</p>
+  </header>
+
+  <div class="controls">
+    <div class="field">
+      <label for="modeSel">Task</label>
+      <select id="modeSel">
+        <option value="read">Read the coordinates</option>
+        <option value="plot">Plot the point</option>
+        <option value="both">Mix both</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="stepSel">Square size</label>
+      <select id="stepSel">
+        <option value="mixed" selected>Mixed — new scale each question</option>
+        <option value="1">1 unit — whole numbers</option>
+        <option value="0.5">0.5 unit — halves</option>
+        <option value="0.25">0.25 unit — quarters</option>
+        <option value="0.2">0.2 unit — fifths</option>
+        <option value="0.1">0.1 unit — tenths</option>
+      </select>
+    </div>
+    <button id="newRoundBtn" class="ghost">Start new set</button>
+  </div>
+
+  <div class="board">
+    <section class="card graph" id="graphCard">
+      <svg id="plane" role="img" aria-label="Coordinate plane"></svg>
+      <p class="scale-note"><span class="scale" id="scaleNote"></span><span id="rangeNote"></span></p>
+    </section>
+
+    <section class="card panel">
+      <p class="qcount"><span id="qcount">Question 1 of 6</span><span id="qkind"></span></p>
+      <p class="prompt" id="prompt">Loading…</p>
+
+      <div id="answerArea">
+        <div class="coord-input">
+          <span>(</span>
+          <input id="ansX" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="x-coordinate" placeholder="x">
+          <span>,</span>
+          <input id="ansY" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="y-coordinate" placeholder="y">
+          <span>)</span>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button id="checkBtn" class="primary">Check answer</button>
+      </div>
+
+      <p class="feedback" id="feedback">Type the x-coordinate — it jumps to y on its own once it's right.</p>
+
+      <div class="stats">
+        <div class="stat"><div class="k">Correct</div><div class="v" id="stCorrect">0/0</div></div>
+        <div class="stat"><div class="k">Streak</div><div class="v" id="stStreak">0</div></div>
+        <div class="stat"><div class="k">Best</div><div class="v" id="stBest">0</div></div>
+      </div>
+
+      <p class="hint">Decimals or fractions both count: <code>-0.75</code>, <code>-3/4</code>, <code>.5</code>. <strong>Enter</strong> moves to the next question.</p>
+      <ul class="review" id="review"></ul>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const SVGNS="http://www.w3.org/2000/svg";
+  const SIZE=560, PAD=46;
+  const LETTERS=["A","B","C","D","E","F","G","H","J","K","M","N","P","Q","R","S","T","V","W","Z"];
+  const QUESTIONS=6;
+  const STEPS=[1,0.5,0.25,0.2,0.1];
+  const PAUSE=550;
+
+  const plane=document.getElementById("plane");
+  const graphCard=document.getElementById("graphCard");
+  const ansX=document.getElementById("ansX");
+  const ansY=document.getElementById("ansY");
+  const answerArea=document.getElementById("answerArea");
+  const checkBtn=document.getElementById("checkBtn");
+  const feedback=document.getElementById("feedback");
+  const promptEl=document.getElementById("prompt");
+  const qcount=document.getElementById("qcount");
+  const qkind=document.getElementById("qkind");
+  const scaleNote=document.getElementById("scaleNote");
+  const reviewEl=document.getElementById("review");
+
+  const state={
+    stepMode:"mixed", mode:"read",
+    problems:[], idx:0,
+    phase:"asking",
+    guess:null, ghost:null, lastResult:null,
+    score:{correct:0,total:0,streak:0,best:0},
+    log:[], shownStep:null
+  };
+  let typeTimer=null;
+
+  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  const round2=v=>Math.round(v*1e6)/1e6;
+  const near=(a,b)=>Math.abs(a-b)<1e-6;
+  const fmt=v=>{ const n=Math.round(v*1e6)/1e6; return (Object.is(n,-0)?0:n).toString(); };
+  const fmtNeg=v=>fmt(v).replace("-","\u2212");
+  const shuffle=a=>a.slice().sort(()=>Math.random()-0.5);
+
+  function parseVal(raw){
+    let s=String(raw).trim().replace(/[\u2212\u2013\u2014]/g,"-").replace(/^\+/,"");
+    if(!s) return null;
+    if(/^-?\d*\.?\d+$/.test(s)){ const v=parseFloat(s); return isNaN(v)?null:v; }
+    let m=s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if(m&&+m[4]!==0) return (m[1]?-1:1)*(+m[2]+(+m[3])/(+m[4]));
+    m=s.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
+    if(m&&+m[2]!==0) return (+m[1])/(+m[2]);
+    return null;
+  }
+
+  function svgEl(tag,attrs,text){
+    const e=document.createElementNS(SVGNS,tag);
+    for(const k in attrs) e.setAttribute(k,attrs[k]);
+    if(text!=null) e.textContent=text;
+    return e;
+  }
+
+  function rangeFor(step){
+    if(step>=1) return 5;
+    if(step>=0.5) return 3;
+    if(step>=0.2) return 2;
+    return 1;
+  }
+
+  function makePointSet(step,range,count,forceFractionFirst){
+    const n=Math.round(range/step);
+    const letters=shuffle(LETTERS);
+    const pts=[]; const used=new Set();
+    const minGap=n>=10?2:1;
+    let guard=0;
+    while(pts.length<count&&guard++<6000){
+      const i=rnd(-n,n), j=rnd(-n,n);
+      if(i===0&&j===0) continue;
+      if(forceFractionFirst&&pts.length===0&&step<1&&
+         Number.isInteger(round2(i*step))&&Number.isInteger(round2(j*step))) continue;
+      const key=i+","+j;
+      if(used.has(key)) continue;
+      if(pts.some(p=>Math.abs(p.i-i)<=minGap&&Math.abs(p.j-j)<=minGap)) continue;
+      used.add(key);
+      pts.push({label:letters[pts.length],i:i,j:j,x:round2(i*step),y:round2(j*step)});
+    }
+    return pts;
+  }
+
+  const pickKind=()=>state.mode==="both"?(Math.random()<0.5?"read":"plot"):state.mode;
+
+  function mixedSteps(){
+    const out=[]; let bag=[];
+    for(let k=0;k<QUESTIONS;k++){
+      if(!bag.length) bag=shuffle(STEPS);
+      let s=bag.pop();
+      if(out.length&&s===out[out.length-1]&&bag.length){ const alt=bag.pop(); bag.push(s); s=alt; }
+      out.push(s);
+    }
+    return out;
+  }
+
+  function newRound(){
+    clearTimeout(typeTimer);
+    state.problems=[];
+    if(state.stepMode==="mixed"){
+      mixedSteps().forEach(step=>{
+        const range=rangeFor(step);
+        state.problems.push({step:step,range:range,points:makePointSet(step,range,4,true),target:0,kind:pickKind()});
+      });
+    }else{
+      const step=parseFloat(state.stepMode), range=rangeFor(step);
+      const pts=makePointSet(step,range,QUESTIONS,true);
+      for(let k=0;k<pts.length;k++)
+        state.problems.push({step:step,range:range,points:pts,target:k,kind:pickKind()});
+    }
+    state.idx=0; state.log=[]; state.shownStep=null;
+    reviewEl.innerHTML="";
+    startQuestion();
+  }
+
+  const current=()=>state.problems[Math.min(state.idx,state.problems.length-1)];
+  const targetPt=pr=>pr.points[pr.target];
+
+  function startQuestion(){
+    clearTimeout(typeTimer);
+    state.phase="asking"; state.guess=null; state.ghost=null; state.lastResult=null;
+    ansX.value=""; ansY.value="";
+    ansX.classList.remove("ok"); ansY.classList.remove("ok");
+
+    const pr=current(), p=targetPt(pr);
+    qcount.textContent="Question "+(state.idx+1)+" of "+state.problems.length;
+    qkind.textContent=(pr.kind==="read"?"read":"plot")+" · "+fmt(pr.step)+" grid";
+
+    if(pr.kind==="read"){
+      answerArea.style.display="";
+      graphCard.classList.remove("clickable");
+      promptEl.innerHTML='Write the coordinates of point <span class="pt">'+p.label+'</span>.';
+      setFeedback("Read across for x, then up or down for y.","");
+    }else{
+      answerArea.style.display="none";
+      graphCard.classList.add("clickable");
+      promptEl.innerHTML='Plot the point <span class="pt">('+fmtNeg(p.x)+", "+fmtNeg(p.y)+')</span> on the grid.';
+      setFeedback("Tap or click the grid to drop your marker.","");
+    }
+    checkBtn.textContent="Check answer";
+    render();
+    if(pr.kind==="read") ansX.focus();
+  }
+
+  function setFeedback(html,cls){
+    feedback.className="feedback"+(cls?" "+cls:"");
+    feedback.innerHTML=html;
+  }
+
+  function submit(){
+    clearTimeout(typeTimer);
+    if(state.phase==="done"){ newRound(); return; }
+    if(state.phase==="revealed"){ nextQuestion(); return; }
+
+    const pr=current(), p=targetPt(pr);
+    let gx,gy;
+
+    if(pr.kind==="read"){
+      if(/[,;]/.test(ansX.value)&&!ansY.value.trim()){
+        const parts=ansX.value.replace(/[()\s]/g,"").split(/[,;]/);
+        ansX.value=parts[0]||""; ansY.value=parts[1]||"";
+      }
+      gx=parseVal(ansX.value); gy=parseVal(ansY.value);
+      if(gx===null||gy===null){
+        setFeedback("Enter a number for each coordinate — a decimal like <strong>-0.5</strong> or a fraction like <strong>-1/2</strong>.","bad");
+        (gx===null?ansX:ansY).focus();
+        return;
+      }
+      state.ghost={x:gx,y:gy};
+    }else{
+      if(!state.guess){ setFeedback("Drop a marker on the grid first.","bad"); return; }
+      gx=state.guess.x; gy=state.guess.y;
+    }
+
+    const ok=near(gx,p.x)&&near(gy,p.y);
+    score(ok);
+    state.phase="revealed";
+    state.lastResult=ok?"good":"bad";
+
+    if(ok){
+      setFeedback("Correct — <strong>"+p.label+" ("+fmtNeg(p.x)+", "+fmtNeg(p.y)+")</strong>. <span class=\"kbd\">Enter</span> for the next one.","good");
+    }else{
+      const xOk=near(gx,p.x), yOk=near(gy,p.y);
+      let why;
+      if(xOk) why="Your x is right; the y is off.";
+      else if(yOk) why="Your y is right; the x is off.";
+      else if(near(gx,p.y)&&near(gy,p.x)) why="Right numbers, wrong order — x comes first.";
+      else why="Count the squares again: each one is worth "+fmt(pr.step)+".";
+      setFeedback("You wrote <strong>("+fmtNeg(gx)+", "+fmtNeg(gy)+")</strong>. "+p.label+" is at <strong>("+fmtNeg(p.x)+", "+fmtNeg(p.y)+")</strong>. "+why+" <span class=\"kbd\">Enter</span> to continue.","bad");
+    }
+
+    state.log.push({label:p.label,x:p.x,y:p.y,gx:gx,gy:gy,ok:ok,step:pr.step});
+    checkBtn.textContent=(state.idx>=state.problems.length-1)?"See results":"Next question";
+    ansX.blur(); ansY.blur();
+    render();
+  }
+
+  function nextQuestion(){
+    if(state.idx>=state.problems.length-1){ finish(); return; }
+    state.idx++;
+    startQuestion();
+  }
+
+  function finish(){
+    state.phase="done";
+    const hits=state.log.filter(r=>r.ok).length;
+    promptEl.innerHTML="Set complete — <span class=\"pt\">"+hits+"/"+state.log.length+"</span> on this one.";
+    qcount.textContent="Results"; qkind.textContent="";
+    answerArea.style.display="none";
+    graphCard.classList.remove("clickable");
+    checkBtn.textContent="Start new set";
+    setFeedback(hits===state.log.length
+      ? "Clean sweep. <span class=\"kbd\">Enter</span> starts a new set."
+      : "Every point from this set is listed below. <span class=\"kbd\">Enter</span> starts a new set.","");
+    reviewEl.innerHTML=state.log.map(r=>
+      '<li><span><span class="sc">'+fmt(r.step)+'</span> &nbsp;'+r.label+' ('+fmtNeg(r.x)+", "+fmtNeg(r.y)+')</span><span class="'+(r.ok?"hit":"miss")+'">'+
+      (r.ok?"correct":"you: ("+fmtNeg(r.gx)+", "+fmtNeg(r.gy)+")")+'</span></li>').join("");
+    state.ghost=null; state.guess=null;
+    render();
+  }
+
+  function score(ok){
+    state.score.total++;
+    if(ok){
+      state.score.correct++; state.score.streak++;
+      if(state.score.streak>state.score.best) state.score.best=state.score.streak;
+    }else state.score.streak=0;
+    document.getElementById("stCorrect").textContent=state.score.correct+"/"+state.score.total;
+    document.getElementById("stStreak").textContent=state.score.streak;
+    document.getElementById("stBest").textContent=state.score.best;
+  }
+
+  /* ---------- drawing ---------- */
+  function render(){
+    const pr=current();
+    if(!pr) return;
+    const step=pr.step, range=pr.range;
+    const plot=SIZE-PAD*2;
+    const unit=plot/(2*range);
+    const cx=PAD+plot/2, cy=PAD+plot/2;
+    const sx=x=>cx+x*unit, sy=y=>cy-y*unit;
+    const n=Math.round(range/step);
+
+    plane.setAttribute("viewBox","0 0 "+SIZE+" "+SIZE);
+    while(plane.firstChild) plane.removeChild(plane.firstChild);
+    plane.appendChild(svgEl("rect",{x:PAD,y:PAD,width:plot,height:plot,fill:"#fbfdfd"}));
+
+    for(let i=-n;i<=n;i++){
+      const v=round2(i*step);
+      const major=Number.isInteger(v);
+      const a={stroke:major?"var(--grid-major)":"var(--grid)","stroke-width":major?1.8:1.2};
+      plane.appendChild(svgEl("line",Object.assign({x1:sx(v),y1:PAD,x2:sx(v),y2:PAD+plot},a)));
+      plane.appendChild(svgEl("line",Object.assign({x1:PAD,y1:sy(v),x2:PAD+plot,y2:sy(v)},a)));
+    }
+
+    const AX={stroke:"var(--axis)","stroke-width":3,"stroke-linecap":"round"};
+    plane.appendChild(svgEl("line",Object.assign({x1:PAD-16,y1:cy,x2:PAD+plot+16,y2:cy},AX)));
+    plane.appendChild(svgEl("line",Object.assign({x1:cx,y1:PAD-16,x2:cx,y2:PAD+plot+16},AX)));
+    const tri=pts=>plane.appendChild(svgEl("polygon",{points:pts,fill:"var(--axis)"}));
+    tri((PAD+plot+26)+","+cy+" "+(PAD+plot+12)+","+(cy-7)+" "+(PAD+plot+12)+","+(cy+7));
+    tri((PAD-26)+","+cy+" "+(PAD-12)+","+(cy-7)+" "+(PAD-12)+","+(cy+7));
+    tri(cx+","+(PAD-26)+" "+(cx-7)+","+(PAD-12)+" "+(cx+7)+","+(PAD-12));
+    tri(cx+","+(PAD+plot+26)+" "+(cx-7)+","+(PAD+plot+12)+" "+(cx+7)+","+(PAD+plot+12));
+
+    const lbl={"font-family":"var(--mono)","font-size":"19","font-weight":"700",fill:"var(--axis)"};
+    plane.appendChild(svgEl("text",Object.assign({},lbl,{x:PAD+plot+18,y:cy-16,"text-anchor":"middle","font-style":"italic"}),"x"));
+    plane.appendChild(svgEl("text",Object.assign({},lbl,{x:cx+18,y:PAD-16,"text-anchor":"middle","font-style":"italic"}),"y"));
+    plane.appendChild(svgEl("text",Object.assign({},lbl,{x:cx-11,y:cy+22,"text-anchor":"end"}),"O"));
+
+    for(let k=-Math.floor(range);k<=Math.floor(range);k++){
+      if(k===0) continue;
+      plane.appendChild(svgEl("line",{x1:sx(k),y1:cy-6,x2:sx(k),y2:cy+6,stroke:"var(--axis)","stroke-width":3}));
+      plane.appendChild(svgEl("text",Object.assign({},lbl,{x:sx(k),y:cy+27,"text-anchor":"middle"}),fmtNeg(k)));
+      plane.appendChild(svgEl("line",{x1:cx-6,y1:sy(k),x2:cx+6,y2:sy(k),stroke:"var(--axis)","stroke-width":3}));
+      plane.appendChild(svgEl("text",Object.assign({},lbl,{x:cx-11,y:sy(k)+7,"text-anchor":"end"}),fmtNeg(k)));
+    }
+
+    const p=targetPt(pr);
+    const showAll=state.phase==="done"||pr.kind==="read";
+
+    if(state.phase==="revealed"||state.phase==="done"){
+      const dash={stroke:"var(--accent)","stroke-width":2.4,"stroke-dasharray":"7 5",opacity:.9};
+      plane.appendChild(svgEl("line",Object.assign({x1:sx(p.x),y1:sy(p.y),x2:sx(p.x),y2:cy},dash)));
+      plane.appendChild(svgEl("line",Object.assign({x1:sx(p.x),y1:sy(p.y),x2:cx,y2:sy(p.y)},dash)));
+      const tag=(tx,ty,txt,anchor)=>{
+        const w=txt.length*11+14;
+        plane.appendChild(svgEl("rect",{x:anchor==="middle"?tx-w/2:tx-w,y:ty-16,width:w,height:25,rx:3,fill:"var(--accent-soft)",stroke:"var(--accent)","stroke-width":1.6}));
+        plane.appendChild(svgEl("text",{x:anchor==="middle"?tx:tx-7,y:ty+2,"text-anchor":anchor==="middle"?"middle":"end","font-family":"var(--mono)","font-size":"16","font-weight":"700",fill:"var(--accent)"},txt));
+      };
+      tag(sx(p.x), cy+(p.y>=0?38:-20), "x="+fmtNeg(p.x), "middle");
+      tag(cx-10, sy(p.y)+(Math.abs(sy(p.y)-cy)<18?-18:0), "y="+fmtNeg(p.y), "end");
+    }
+
+    const ghost=state.ghost||state.guess;
+    if(ghost&&Math.abs(ghost.x)<=range+1e-9&&Math.abs(ghost.y)<=range+1e-9){
+      const gx=sx(ghost.x), gy=sy(ghost.y);
+      const col=state.phase==="revealed"?(state.lastResult==="good"?"var(--good)":"var(--bad)"):"var(--ghost)";
+      plane.appendChild(svgEl("line",{x1:gx-12,y1:gy,x2:gx+12,y2:gy,stroke:col,"stroke-width":2}));
+      plane.appendChild(svgEl("line",{x1:gx,y1:gy-12,x2:gx,y2:gy+12,stroke:col,"stroke-width":2}));
+      plane.appendChild(svgEl("circle",{cx:gx,cy:gy,r:9,fill:"none",stroke:col,"stroke-width":2.4,"stroke-dasharray":state.phase==="revealed"?"":"4 3"}));
+    }
+
+    const list=showAll?pr.points:(state.phase!=="asking"?[p]:[]);
+    list.forEach(q=>{
+      const px=sx(q.x), py=sy(q.y);
+      const isTarget=(q===p);
+      if(isTarget&&state.phase!=="asking")
+        plane.appendChild(svgEl("circle",{cx:px,cy:py,r:14,fill:"none",stroke:"var(--accent)","stroke-width":2.2,opacity:.6}));
+      plane.appendChild(svgEl("circle",{cx:px,cy:py,r:8.5,fill:"#fff"}));
+      plane.appendChild(svgEl("circle",{cx:px,cy:py,r:6,fill:isTarget?"var(--accent)":"var(--axis)"}));
+      const dx=q.x>0?-17:17, dy=q.y>=0?-14:25;
+      plane.appendChild(svgEl("text",{x:px+dx,y:py+dy,"text-anchor":"middle","font-family":"var(--mono)","font-size":"22","font-weight":"800",fill:isTarget?"var(--accent)":"var(--axis)"},q.label));
+    });
+
+    scaleNote.textContent="1 square = "+fmt(step)+" unit"+(step===1?"":"s");
+    document.getElementById("rangeNote").textContent="\u2212"+range+" to "+range+" both ways";
+    if(state.shownStep!==null&&state.shownStep!==step){
+      scaleNote.classList.add("flash");
+      setTimeout(()=>scaleNote.classList.remove("flash"),1400);
+    }
+    state.shownStep=step;
+  }
+
+  /* ---------- typing ---------- */
+  function extendable(str,pr){
+    if(!str) return true;
+    const n=Math.round(pr.range/pr.step);
+    for(let i=-n;i<=n;i++){
+      const s=fmt(round2(i*pr.step));
+      if(s!==str&&s.indexOf(str)===0) return true;
+    }
+    return false;
+  }
+
+  function onType(){
+    clearTimeout(typeTimer);
+    if(state.phase!=="asking") return;
+    const pr=current();
+    if(pr.kind!=="read") return;
+    const p=targetPt(pr);
+    const xs=ansX.value.trim(), ys=ansY.value.trim();
+    const x=parseVal(xs), y=parseVal(ys);
+
+    state.ghost=(x===null||y===null)?null:{x:x,y:y};
+    const xOk=x!==null&&near(x,p.x), yOk=y!==null&&near(y,p.y);
+    ansX.classList.toggle("ok",xOk);
+    ansY.classList.toggle("ok",yOk);
+    render();
+
+    if(xOk&&yOk){
+      typeTimer=setTimeout(()=>{ if(state.phase==="asking") submit(); },extendable(ys,pr)?PAUSE:120);
+      return;
+    }
+    if(xOk&&document.activeElement===ansX&&!ys){
+      typeTimer=setTimeout(()=>{
+        if(state.phase==="asking"&&document.activeElement===ansX) ansY.focus();
+      },extendable(xs,pr)?PAUSE:120);
+    }
+  }
+  ansX.addEventListener("input",onType);
+  ansY.addEventListener("input",onType);
+
+  /* ---------- clicking ---------- */
+  plane.addEventListener("click",e=>{
+    if(state.phase!=="asking") return;
+    const pr=current();
+    if(pr.kind!=="plot") return;
+    const r=plane.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width*SIZE;
+    const py=(e.clientY-r.top)/r.height*SIZE;
+    const plot=SIZE-PAD*2, unit=plot/(2*pr.range);
+    const cx=PAD+plot/2, cy=PAD+plot/2;
+    let x=Math.round(((px-cx)/unit)/pr.step)*pr.step;
+    let y=Math.round(((cy-py)/unit)/pr.step)*pr.step;
+    x=Math.max(-pr.range,Math.min(pr.range,round2(x)));
+    y=Math.max(-pr.range,Math.min(pr.range,round2(y)));
+    state.guess={x:x,y:y};
+    const p=targetPt(pr);
+    setFeedback("Marker at <strong>("+fmtNeg(x)+", "+fmtNeg(y)+")</strong>. Move it or check it.","");
+    render();
+    if(near(x,p.x)&&near(y,p.y)){
+      clearTimeout(typeTimer);
+      typeTimer=setTimeout(()=>{ if(state.phase==="asking") submit(); },200);
+    }
+  });
+
+  /* ---------- Enter ---------- */
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Enter"||e.isComposing) return;
+    if(e.target.tagName==="SELECT") return;
+    e.preventDefault();
+    if(state.phase!=="asking"){ submit(); return; }
+    const pr=current();
+    if(pr.kind==="read"&&document.activeElement===ansX){ ansY.focus(); return; }
+    submit();
+  },true);
+
+  checkBtn.addEventListener("click",submit);
+  document.getElementById("newRoundBtn").addEventListener("click",newRound);
+  document.getElementById("modeSel").addEventListener("change",e=>{ state.mode=e.target.value; newRound(); });
+  document.getElementById("stepSel").addEventListener("change",e=>{ state.stepMode=e.target.value; newRound(); });
+
+  newRound();
+})();
+</script>
+</body>
+</html>
