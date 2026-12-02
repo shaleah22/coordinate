@@ -25,8 +25,10 @@
     --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box}
-  html,body{margin:0}
+  [hidden]{display:none!important}
+  html,body{margin:0;height:100%}
   body{
+    height:100dvh;
     font-family:var(--sans);
     color:var(--ink);
     background-color:var(--paper);
@@ -34,30 +36,28 @@
       linear-gradient(to right,rgba(255,255,255,.55) 1px,transparent 1px),
       linear-gradient(to bottom,rgba(255,255,255,.55) 1px,transparent 1px);
     background-size:30px 30px;
-    padding:24px 18px 60px;
+    padding:14px 18px;
     line-height:1.5;
     font-size:17px;
     -webkit-text-size-adjust:100%;
   }
-  .wrap{max-width:1120px;margin:0 auto}
+  .wrap{max-width:1180px;margin:0 auto;height:100%;display:flex;flex-direction:column}
 
   header.masthead{
     display:flex;align-items:flex-end;justify-content:space-between;
-    gap:18px;flex-wrap:wrap;
+    gap:12px 18px;flex-wrap:wrap;flex:0 0 auto;
     border-bottom:3px solid var(--axis);
-    padding-bottom:12px;margin-bottom:20px;
+    padding-bottom:10px;margin-bottom:12px;
   }
   .eyebrow{
     font-family:var(--mono);font-size:13px;letter-spacing:.2em;font-weight:700;
     text-transform:uppercase;color:var(--ink-soft);margin:0 0 3px;
   }
   h1{
-    font-family:var(--mono);font-size:clamp(26px,4.4vw,38px);
+    font-family:var(--mono);font-size:clamp(24px,2.6vw,32px);
     letter-spacing:.01em;font-weight:700;margin:0;
   }
-  .masthead p.sub{margin:0;font-size:16px;font-weight:500;color:var(--ink-soft);max-width:32ch}
-
-  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
   .field{display:flex;flex-direction:column;gap:5px}
   .field label{
     font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;font-weight:700;
@@ -66,13 +66,13 @@
   select,button{font-family:var(--sans);font-size:17px;font-weight:600}
   select{
     appearance:none;background:var(--card);border:2px solid var(--rule);
-    border-radius:4px;padding:11px 38px 11px 13px;color:var(--ink);cursor:pointer;
+    border-radius:4px;padding:9px 38px 9px 13px;color:var(--ink);cursor:pointer;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M0 0h12L6 8z' fill='%234a6773'/></svg>");
     background-repeat:no-repeat;background-position:right 12px center;
   }
   button{
     border:2px solid var(--axis);background:var(--axis);color:#fff;
-    border-radius:4px;padding:12px 22px;cursor:pointer;font-weight:700;
+    border-radius:4px;padding:10px 22px;cursor:pointer;font-weight:700;
     transition:background .12s ease,color .12s ease;
   }
   button:hover{background:#0f2932}
@@ -82,23 +82,29 @@
   button.primary:hover{background:#a30f4a}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-  .board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:20px;align-items:start}
-  @media (max-width:860px){.board{grid-template-columns:1fr}}
+  .board{
+    flex:1 1 auto;min-height:0;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);
+    grid-template-rows:minmax(0,1fr);gap:16px;
+  }
 
   .card{background:var(--card);border:2px solid var(--rule);border-radius:5px;box-shadow:0 2px 0 rgba(18,32,41,.08)}
-  .graph{padding:14px 14px 10px}
-  .graph svg{width:100%;aspect-ratio:1/1;display:block;touch-action:manipulation}
+  .graph{padding:10px 12px 8px;display:flex;flex-direction:column;min-height:0}
+  .graph svg{flex:1 1 auto;min-height:0;width:100%;height:100%;display:block;touch-action:manipulation}
   .graph.clickable svg{cursor:crosshair}
   .scale-note{
-    margin:8px 2px 2px;font-family:var(--mono);font-size:14px;font-weight:700;
+    flex:0 0 auto;margin:6px 2px 0;font-family:var(--mono);font-size:14px;font-weight:700;
     letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);
     display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;
   }
   .scale-note .scale{padding:4px 9px;border-radius:3px;border:2px solid transparent;transition:background .35s ease,color .35s ease,border-color .35s ease}
   .scale-note .scale.flash{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 
-  .panel{padding:18px 18px 20px;display:flex;flex-direction:column;gap:16px}
-  .qcount{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;gap:10px;margin:0}
+  .panel{padding:18px;display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto}
+  .qcount{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:12px;margin:0}
+  .qcount b{color:var(--good);font-size:17px}
+  .qcount .progress{flex:1;height:8px;border-radius:4px;background:#e3ecee;overflow:hidden}
+  .qcount .progress i{display:block;height:100%;width:0;background:var(--good);border-radius:4px;transition:width .3s ease}
   .prompt{font-size:23px;font-weight:600;line-height:1.35;margin:0}
   .prompt .pt{font-family:var(--mono);font-weight:800;color:var(--accent);font-size:27px}
 
@@ -125,20 +131,63 @@
   .feedback strong{font-family:var(--mono);font-weight:800}
   .feedback .kbd{font-family:var(--mono);font-size:14px;font-weight:700;border:2px solid currentColor;border-radius:3px;padding:0 5px;opacity:.8}
 
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--rule);border:2px solid var(--rule);border-radius:4px;overflow:hidden}
-  .stat{background:var(--card);padding:10px 6px;text-align:center}
-  .stat .k{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-  .stat .v{font-family:var(--mono);font-size:26px;font-weight:800}
-
-  .hint{font-size:15px;font-weight:500;color:var(--ink-soft);margin:0}
-  .hint code{font-family:var(--mono);font-weight:700;background:#e9f2f4;padding:2px 6px;border-radius:3px;color:var(--ink)}
-
+  .review:empty{display:none}
   .review{margin:0;padding:0;list-style:none;font-family:var(--mono);font-size:15px;font-weight:600}
-  .review li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2px dotted var(--rule)}
+  .review li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:2px dotted var(--rule)}
+  .review{margin-top:-4px}
   .review li:last-child{border-bottom:0}
   .review .sc{color:var(--ink-soft);font-weight:700}
   .review .miss{color:var(--bad)}
   .review .hit{color:var(--good)}
+  /* narrow screens: stack the graph over the panel, graph sized to leave room below */
+  @media (max-width:860px){
+    body{height:auto;min-height:100dvh;padding:8px 12px}
+    .wrap{height:auto}
+    h1{font-size:19px;white-space:nowrap}
+    .eyebrow{display:none}
+    header.masthead{
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;
+      align-items:center;padding-bottom:8px;margin-bottom:8px;
+    }
+    .controls{display:contents}
+    .field label{display:none}
+    #tiOpen{grid-row:1;grid-column:2;justify-self:end;padding:6px 14px;font-size:15px}
+    .board{grid-template-columns:1fr;grid-template-rows:auto auto;gap:8px}
+    .graph{padding:6px 8px 4px}
+    .graph svg{flex:none;height:clamp(220px,calc(100dvh - 425px),calc(100vw - 44px))}
+    .scale-note{font-size:12px;margin-top:2px}
+    .scale-note .scale{padding:2px 6px}
+    .panel{padding:12px 14px;gap:10px;overflow:visible}
+    .prompt{font-size:19px}
+    .prompt .pt{font-size:22px}
+    .coord-input{font-size:26px}
+    .coord-input input{font-size:24px;padding:8px 6px}
+    .btnrow button{padding:11px 16px;font-size:17px}
+    .feedback{min-height:0;padding:9px 12px;font-size:15.5px}
+  }
+
+  /* ---------- turn in (same Google Form as the midterm drill) ---------- */
+  .turnin{position:fixed;inset:0;z-index:100;overflow:auto;background:rgba(18,32,41,.55);padding:16px}
+  .ti-inner{max-width:560px;margin:clamp(12px,6vh,60px) auto;padding:26px clamp(18px,4vw,32px) 26px;background:var(--card);border:2px solid var(--rule);border-radius:8px;box-shadow:0 10px 40px rgba(18,32,41,.25)}
+  .ti-inner h2{margin:0 0 6px;font-size:24px;font-family:var(--mono)}
+  .ti-sub{color:var(--ink-soft);line-height:1.55;margin:0 0 16px}
+  .ti-recap>div{border:2px solid var(--rule);border-radius:6px;padding:10px 14px;color:var(--ink-soft);font-size:14px;font-family:var(--mono);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .ti-recap b{display:block;color:var(--good);font-size:30px;letter-spacing:0}
+  .ti-warn{background:#fff4db;color:#6b4700;border-radius:6px;padding:11px 14px;margin:18px 0;line-height:1.55;font-size:15px}
+  .ti-field{margin-bottom:14px}
+  .ti-field label{display:block;margin-bottom:6px;font-weight:600}
+  .ti-field input{font:inherit;font-size:19px;font-family:var(--mono);font-weight:700;letter-spacing:.06em;color:var(--ink);width:100%;border:2px solid var(--rule);border-radius:6px;padding:10px 12px;background:#f5fafb;text-transform:uppercase}
+  .ti-field input::placeholder{text-transform:none;font-weight:500;letter-spacing:0;color:#9fb8c0}
+  .ti-field input:focus{background:#fff;border-color:var(--axis);outline:none}
+  .ti-btn{font-size:18px;font-weight:700;color:#fff;background:var(--good);border:0;border-radius:6px;padding:13px 22px;cursor:pointer;width:100%}
+  .ti-btn:hover{filter:brightness(1.08);background:var(--good)}
+  .ti-btn:disabled{opacity:.7;cursor:default}
+  .ti-feedback{margin-top:14px;font-size:16px;min-height:1.2em}
+  .ti-feedback .ok{color:var(--good);font-weight:700;font-size:21px}
+  .ti-feedback .nt{color:var(--ink-soft)}
+  .ti-after{margin-top:14px}
+  .ti-ghost{font-size:15px;font-weight:600;color:var(--axis);background:transparent;border:2px solid var(--rule);border-radius:6px;padding:8px 16px}
+  .ti-ghost:hover{background:#e9f2f4}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -147,43 +196,19 @@
 
   <header class="masthead">
     <div>
-      <p class="eyebrow">Read &amp; plot · quadrants I–IV</p>
       <h1>Coordinate Graphing</h1>
     </div>
-    <p class="sub">Squares are often worth less than a whole unit. Check the scale before every answer.</p>
-  </header>
 
-  <div class="controls">
-    <div class="field">
-      <label for="modeSel">Task</label>
-      <select id="modeSel">
-        <option value="read">Read the coordinates</option>
-        <option value="plot">Plot the point</option>
-        <option value="both">Mix both</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="stepSel">Square size</label>
-      <select id="stepSel">
-        <option value="mixed" selected>Mixed — new scale each question</option>
-        <option value="1">1 unit — whole numbers</option>
-        <option value="0.5">0.5 unit — halves</option>
-        <option value="0.25">0.25 unit — quarters</option>
-        <option value="0.2">0.2 unit — fifths</option>
-        <option value="0.1">0.1 unit — tenths</option>
-      </select>
-    </div>
-    <button id="newRoundBtn" class="ghost">Start new set</button>
-  </div>
+    <button id="tiOpen" class="ghost" type="button">Turn in</button>
+  </header>
 
   <div class="board">
     <section class="card graph" id="graphCard">
       <svg id="plane" role="img" aria-label="Coordinate plane"></svg>
-      <p class="scale-note"><span class="scale" id="scaleNote"></span><span id="rangeNote"></span></p>
     </section>
 
     <section class="card panel">
-      <p class="qcount"><span id="qcount">Question 1 of 6</span><span id="qkind"></span></p>
+      <div class="qcount"><span id="qcount"></span><span class="progress" aria-hidden="true"><i id="bar"></i></span><span id="qkind"></span></div>
       <p class="prompt" id="prompt">Loading…</p>
 
       <div id="answerArea">
@@ -201,16 +226,35 @@
       </div>
 
       <p class="feedback" id="feedback">Type the x-coordinate — it jumps to y on its own once it's right.</p>
-
-      <div class="stats">
-        <div class="stat"><div class="k">Correct</div><div class="v" id="stCorrect">0/0</div></div>
-        <div class="stat"><div class="k">Streak</div><div class="v" id="stStreak">0</div></div>
-        <div class="stat"><div class="k">Best</div><div class="v" id="stBest">0</div></div>
-      </div>
-
-      <p class="hint">Decimals or fractions both count: <code>-0.75</code>, <code>-3/4</code>, <code>.5</code>. <strong>Enter</strong> moves to the next question.</p>
-      <ul class="review" id="review"></ul>
     </section>
+  </div>
+</div>
+
+<div class="turnin" id="turnin" role="dialog" aria-modal="true" aria-labelledby="ti-title" hidden>
+  <div class="ti-inner">
+    <h2 id="ti-title">Goal reached — turn in</h2>
+    <p class="ti-sub" id="ti-sub"></p>
+    <div class="ti-recap"><div>Correct<b id="ti-score">30</b></div></div>
+
+    <iframe name="hidden_iframe" id="hidden_iframe" title="Form response" style="display:none"></iframe>
+
+    <form action="https://docs.google.com/forms/d/e/1FAIpQLScLjdoG75r1XORoNx4v6u-1TEzXcuQoJqQIvbbEmD_QlFFzmA/formResponse"
+          method="POST" target="hidden_iframe" id="gform">
+      <div class="ti-warn">Type your <b>student code</b> carefully. Double-check it before you submit.</div>
+      <div class="ti-field">
+        <label for="studentCode">Student code</label>
+        <input type="text" id="studentCode" placeholder="Your code" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+      </div>
+      <input type="hidden" id="fCode" name="entry.1999309314" value="">
+      <input type="hidden" id="formScore" name="entry.1276394101" value="">
+      <input type="hidden" id="fDrill" name="entry.582215829" value="">
+      <button type="submit" class="ti-btn" id="ti-submit">Submit Results</button>
+    </form>
+
+    <div class="ti-feedback" id="ti-feedback" aria-live="polite"></div>
+    <div class="ti-after">
+      <button class="ti-ghost" type="button" id="ti-back">Back to the problems</button>
+    </div>
   </div>
 </div>
 
@@ -221,9 +265,12 @@
   const SVGNS="http://www.w3.org/2000/svg";
   const SIZE=560, PAD=46;
   const LETTERS=["A","B","C","D","E","F","G","H","J","K","M","N","P","Q","R","S","T","V","W","Z"];
-  const QUESTIONS=6;
+  const TARGET=30;                       // correct answers needed before turning in
+  const DRILL_NAME="Coordinate Graphing"; // what the Google Form records as the drill
+  const STORE="coordGraphing.v1";
   const STEPS=[1,0.5,0.25,0.2,0.1];
   const PAUSE=550;
+  const ADVANCE=2000;        // pause after a correct answer before moving on
 
   const plane=document.getElementById("plane");
   const graphCard=document.getElementById("graphCard");
@@ -235,18 +282,25 @@
   const promptEl=document.getElementById("prompt");
   const qcount=document.getElementById("qcount");
   const qkind=document.getElementById("qkind");
-  const scaleNote=document.getElementById("scaleNote");
-  const reviewEl=document.getElementById("review");
+  const bar=document.getElementById("bar");
+  const turnin=document.getElementById("turnin");
+  const gform=document.getElementById("gform");
+  const studentCode=document.getElementById("studentCode");
+  const tiSubmit=document.getElementById("ti-submit");
+  const tiFeedback=document.getElementById("ti-feedback");
+  const tiScore=document.getElementById("ti-score");
+  const tiOpen=document.getElementById("tiOpen");
+  const tiTitle=document.getElementById("ti-title");
+  const tiSub=document.getElementById("ti-sub");
 
   const state={
-    stepMode:"mixed", mode:"read",
-    problems:[], idx:0,
+    problems:[], idx:0, serial:0,
     phase:"asking",
     guess:null, ghost:null, lastResult:null,
-    score:{correct:0,total:0,streak:0,best:0},
-    log:[], shownStep:null
+    shownStep:null,
+    correct:0, submittedAt:null, prompted:false
   };
-  let typeTimer=null;
+  let typeTimer=null, advanceTimer=null;
 
   const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
   const round2=v=>Math.round(v*1e6)/1e6;
@@ -300,50 +354,52 @@
     return pts;
   }
 
-  const pickKind=()=>state.mode==="both"?(Math.random()<0.5?"read":"plot"):state.mode;
-
-  function mixedSteps(){
-    const out=[]; let bag=[];
-    for(let k=0;k<QUESTIONS;k++){
-      if(!bag.length) bag=shuffle(STEPS);
-      let s=bag.pop();
-      if(out.length&&s===out[out.length-1]&&bag.length){ const alt=bag.pop(); bag.push(s); s=alt; }
-      out.push(s);
+  /* one problem at a time: new square size each time (never the same twice in a row), read or plot at random */
+  let stepBag=[], lastStep=null;
+  function makeProblem(){
+    if(!stepBag.length) stepBag=shuffle(STEPS);
+    let s=stepBag.pop();
+    if(s===lastStep){
+      if(!stepBag.length) stepBag=shuffle(STEPS.filter(v=>v!==s));
+      const alt=stepBag.pop(); stepBag.push(s); s=alt;
     }
-    return out;
+    lastStep=s;
+    const range=rangeFor(s);
+    return {step:s,range:range,points:makePointSet(s,range,4,true),target:0,kind:Math.random()<0.5?"read":"plot"};
   }
 
-  function newRound(){
-    clearTimeout(typeTimer);
-    state.problems=[];
-    if(state.stepMode==="mixed"){
-      mixedSteps().forEach(step=>{
-        const range=rangeFor(step);
-        state.problems.push({step:step,range:range,points:makePointSet(step,range,4,true),target:0,kind:pickKind()});
-      });
-    }else{
-      const step=parseFloat(state.stepMode), range=rangeFor(step);
-      const pts=makePointSet(step,range,QUESTIONS,true);
-      for(let k=0;k<pts.length;k++)
-        state.problems.push({step:step,range:range,points:pts,target:k,kind:pickKind()});
-    }
-    state.idx=0; state.log=[]; state.shownStep=null;
-    reviewEl.innerHTML="";
-    startQuestion();
+  /* progress survives a reload in the same tab, but not a closed tab (so a shared computer starts fresh) */
+  function save(){
+    try{ sessionStorage.setItem(STORE,JSON.stringify({correct:state.correct,submittedAt:state.submittedAt})); }catch(e){}
+  }
+  function load(){
+    try{
+      const d=JSON.parse(sessionStorage.getItem(STORE)||"null");
+      if(d&&typeof d.correct==="number"){ state.correct=d.correct; state.submittedAt=typeof d.submittedAt==="number"?d.submittedAt:null; }
+    }catch(e){}
   }
 
-  const current=()=>state.problems[Math.min(state.idx,state.problems.length-1)];
+  function updateCount(){
+    const n=state.correct;
+    qcount.innerHTML=n>=TARGET
+      ? "<b>"+n+"</b> correct · goal met"
+      : "<b>"+n+"</b> / "+TARGET+" correct";
+    bar.style.width=Math.min(100,n/TARGET*100)+"%";
+  }
+
+  const isOpen=()=>state.phase==="asking";
+  const current=()=>state.problems[state.idx];
   const targetPt=pr=>pr.points[pr.target];
 
   function startQuestion(){
-    clearTimeout(typeTimer);
+    clearTimeout(typeTimer); clearTimeout(advanceTimer);
     state.phase="asking"; state.guess=null; state.ghost=null; state.lastResult=null;
     ansX.value=""; ansY.value="";
     ansX.classList.remove("ok"); ansY.classList.remove("ok");
 
     const pr=current(), p=targetPt(pr);
-    qcount.textContent="Question "+(state.idx+1)+" of "+state.problems.length;
-    qkind.textContent=(pr.kind==="read"?"read":"plot")+" · "+fmt(pr.step)+" grid";
+    updateCount();
+    qkind.textContent=(pr.kind==="read"?"read":"plot");
 
     if(pr.kind==="read"){
       answerArea.style.display="";
@@ -367,8 +423,7 @@
   }
 
   function submit(){
-    clearTimeout(typeTimer);
-    if(state.phase==="done"){ newRound(); return; }
+    clearTimeout(typeTimer); clearTimeout(advanceTimer);
     if(state.phase==="revealed"){ nextQuestion(); return; }
 
     const pr=current(), p=targetPt(pr);
@@ -392,62 +447,98 @@
     }
 
     const ok=near(gx,p.x)&&near(gy,p.y);
-    score(ok);
+    const ans="<strong>("+fmtNeg(p.x)+", "+fmtNeg(p.y)+")</strong>";
+
     state.phase="revealed";
-    state.lastResult=ok?"good":"bad";
+    ansX.blur(); ansY.blur();
 
     if(ok){
-      setFeedback("Correct — <strong>"+p.label+" ("+fmtNeg(p.x)+", "+fmtNeg(p.y)+")</strong>. <span class=\"kbd\">Enter</span> for the next one.","good");
+      state.correct++; save(); updateCount();
+      state.lastResult="good";
+      setFeedback("Correct — <strong>"+p.label+"</strong> "+ans+".","good");
+      scheduleAdvance(ADVANCE);
     }else{
       const xOk=near(gx,p.x), yOk=near(gy,p.y);
       let why;
       if(xOk) why="Your x is right; the y is off.";
       else if(yOk) why="Your y is right; the x is off.";
       else if(near(gx,p.y)&&near(gy,p.x)) why="Right numbers, wrong order — x comes first.";
-      else why="Count the squares again: each one is worth "+fmt(pr.step)+".";
-      setFeedback("You wrote <strong>("+fmtNeg(gx)+", "+fmtNeg(gy)+")</strong>. "+p.label+" is at <strong>("+fmtNeg(p.x)+", "+fmtNeg(p.y)+")</strong>. "+why+" <span class=\"kbd\">Enter</span> to continue.","bad");
+      else why="Use the numbered lines to work out what one square is worth.";
+      state.lastResult="bad";
+      setFeedback((pr.kind==="read"?"You wrote":"You plotted")+" <strong>("+fmtNeg(gx)+", "+fmtNeg(gy)+")</strong>. "+why+" The answer is "+ans+".","bad");
+      // wait for the student to press Next (or Enter)
+      checkBtn.textContent="Next question";
     }
-
-    state.log.push({label:p.label,x:p.x,y:p.y,gx:gx,gy:gy,ok:ok,step:pr.step});
-    checkBtn.textContent=(state.idx>=state.problems.length-1)?"See results":"Next question";
-    ansX.blur(); ansY.blur();
     render();
+  }
+
+  function scheduleAdvance(delay){
+    const atIdx=state.serial;
+    clearTimeout(advanceTimer);
+    checkBtn.textContent="Next question";
+    advanceTimer=setTimeout(()=>{
+      if(state.phase==="revealed"&&state.serial===atIdx) nextQuestion();
+    },delay);
   }
 
   function nextQuestion(){
-    if(state.idx>=state.problems.length-1){ finish(); return; }
-    state.idx++;
+    clearTimeout(advanceTimer);
+    state.serial++;
+    state.problems=[makeProblem()]; state.idx=0;
     startQuestion();
+    // the first time the goal is reached, bring up the turn-in form
+    if(needsGoalPrompt()&&!state.prompted){ state.prompted=true; openTurnIn(); }
   }
 
-  function finish(){
-    state.phase="done";
-    const hits=state.log.filter(r=>r.ok).length;
-    promptEl.innerHTML="Set complete — <span class=\"pt\">"+hits+"/"+state.log.length+"</span> on this one.";
-    qcount.textContent="Results"; qkind.textContent="";
-    answerArea.style.display="none";
-    graphCard.classList.remove("clickable");
-    checkBtn.textContent="Start new set";
-    setFeedback(hits===state.log.length
-      ? "Clean sweep. <span class=\"kbd\">Enter</span> starts a new set."
-      : "Every point from this set is listed below. <span class=\"kbd\">Enter</span> starts a new set.","");
-    reviewEl.innerHTML=state.log.map(r=>
-      '<li><span><span class="sc">'+fmt(r.step)+'</span> &nbsp;'+r.label+' ('+fmtNeg(r.x)+", "+fmtNeg(r.y)+')</span><span class="'+(r.ok?"hit":"miss")+'">'+
-      (r.ok?"correct":"you: ("+fmtNeg(r.gx)+", "+fmtNeg(r.gy)+")")+'</span></li>').join("");
-    state.ghost=null; state.guess=null;
-    render();
-  }
+  /* ---------- turn in ---------- */
+  // reached 30 but hasn't turned in a score of 30+ yet
+  const needsGoalPrompt=()=>state.correct>=TARGET&&!(state.submittedAt>=TARGET);
 
-  function score(ok){
-    state.score.total++;
-    if(ok){
-      state.score.correct++; state.score.streak++;
-      if(state.score.streak>state.score.best) state.score.best=state.score.streak;
-    }else state.score.streak=0;
-    document.getElementById("stCorrect").textContent=state.score.correct+"/"+state.score.total;
-    document.getElementById("stStreak").textContent=state.score.streak;
-    document.getElementById("stBest").textContent=state.score.best;
+  function openTurnIn(){
+    clearTimeout(typeTimer);
+    const n=state.correct;
+    tiScore.textContent=n;
+    if(n>=TARGET){
+      tiTitle.textContent="Goal reached — turn in";
+      tiSub.textContent="You got "+n+" problems right. Enter your student code and submit your results.";
+    }else{
+      tiTitle.textContent="Turn in what you've done";
+      tiSub.textContent="You have "+n+" of "+TARGET+" correct so far. You can turn in now, or go back and keep working.";
+    }
+    // already sent this exact score: show that instead of the form
+    const done=state.submittedAt===n;
+    gform.hidden=done;
+    tiSubmit.disabled=false; tiSubmit.textContent="Submit Results";
+    tiFeedback.innerHTML=done
+      ? '<span class="ok">Submitted.</span>'
+      : (state.submittedAt!==null ? '<span class="nt">You turned in '+state.submittedAt+' earlier. Submit again to record '+n+'.</span>' : '');
+    turnin.hidden=false;
+    if(!done) studentCode.focus();
   }
+  function closeTurnIn(){
+    turnin.hidden=true;
+    if(current().kind==="read"&&state.phase==="asking") ansX.focus();
+  }
+  let sending=null;
+  gform.addEventListener("submit",e=>{
+    const code=studentCode.value.trim().toUpperCase();
+    if(!code){ e.preventDefault(); tiFeedback.innerHTML='<span class="nt">Type your student code first.</span>'; studentCode.focus(); return; }
+    document.getElementById("fCode").value=code;
+    document.getElementById("formScore").value=String(state.correct);
+    document.getElementById("fDrill").value=DRILL_NAME;
+    sending=state.correct;
+    tiSubmit.disabled=true; tiSubmit.textContent="Sending…";
+    tiFeedback.innerHTML='<span class="nt">Sending…</span>';
+    // the form posts into the hidden frame; its load event means Google answered
+  });
+  document.getElementById("hidden_iframe").addEventListener("load",()=>{
+    if(sending===null) return;
+    state.submittedAt=sending; sending=null; save();
+    gform.hidden=true;
+    tiFeedback.innerHTML='<span class="ok">Submitted.</span>';
+  });
+  document.getElementById("ti-back").addEventListener("click",closeTurnIn);
+  tiOpen.addEventListener("click",openTurnIn);
 
   /* ---------- drawing ---------- */
   function render(){
@@ -495,9 +586,9 @@
     }
 
     const p=targetPt(pr);
-    const showAll=state.phase==="done"||pr.kind==="read";
+    const showAll=pr.kind==="read";
 
-    if(state.phase==="revealed"||state.phase==="done"){
+    if(state.phase!=="asking"){
       const dash={stroke:"var(--accent)","stroke-width":2.4,"stroke-dasharray":"7 5",opacity:.9};
       plane.appendChild(svgEl("line",Object.assign({x1:sx(p.x),y1:sy(p.y),x2:sx(p.x),y2:cy},dash)));
       plane.appendChild(svgEl("line",Object.assign({x1:sx(p.x),y1:sy(p.y),x2:cx,y2:sy(p.y)},dash)));
@@ -531,12 +622,6 @@
       plane.appendChild(svgEl("text",{x:px+dx,y:py+dy,"text-anchor":"middle","font-family":"var(--mono)","font-size":"22","font-weight":"800",fill:isTarget?"var(--accent)":"var(--axis)"},q.label));
     });
 
-    scaleNote.textContent="1 square = "+fmt(step)+" unit"+(step===1?"":"s");
-    document.getElementById("rangeNote").textContent="\u2212"+range+" to "+range+" both ways";
-    if(state.shownStep!==null&&state.shownStep!==step){
-      scaleNote.classList.add("flash");
-      setTimeout(()=>scaleNote.classList.remove("flash"),1400);
-    }
     state.shownStep=step;
   }
 
@@ -553,7 +638,7 @@
 
   function onType(){
     clearTimeout(typeTimer);
-    if(state.phase!=="asking") return;
+    if(!isOpen()) return;
     const pr=current();
     if(pr.kind!=="read") return;
     const p=targetPt(pr);
@@ -567,12 +652,12 @@
     render();
 
     if(xOk&&yOk){
-      typeTimer=setTimeout(()=>{ if(state.phase==="asking") submit(); },extendable(ys,pr)?PAUSE:120);
+      typeTimer=setTimeout(()=>{ if(isOpen()) submit(); },extendable(ys,pr)?PAUSE:120);
       return;
     }
     if(xOk&&document.activeElement===ansX&&!ys){
       typeTimer=setTimeout(()=>{
-        if(state.phase==="asking"&&document.activeElement===ansX) ansY.focus();
+        if(isOpen()&&document.activeElement===ansX) ansY.focus();
       },extendable(xs,pr)?PAUSE:120);
     }
   }
@@ -581,12 +666,13 @@
 
   /* ---------- clicking ---------- */
   plane.addEventListener("click",e=>{
-    if(state.phase!=="asking") return;
+    if(!isOpen()) return;
     const pr=current();
     if(pr.kind!=="plot") return;
-    const r=plane.getBoundingClientRect();
-    const px=(e.clientX-r.left)/r.width*SIZE;
-    const py=(e.clientY-r.top)/r.height*SIZE;
+    // map the click into viewBox units (the svg can be letterboxed inside its box)
+    const sp=plane.createSVGPoint(); sp.x=e.clientX; sp.y=e.clientY;
+    const loc=sp.matrixTransform(plane.getScreenCTM().inverse());
+    const px=loc.x, py=loc.y;
     const plot=SIZE-PAD*2, unit=plot/(2*pr.range);
     const cx=PAD+plot/2, cy=PAD+plot/2;
     let x=Math.round(((px-cx)/unit)/pr.step)*pr.step;
@@ -599,27 +685,26 @@
     render();
     if(near(x,p.x)&&near(y,p.y)){
       clearTimeout(typeTimer);
-      typeTimer=setTimeout(()=>{ if(state.phase==="asking") submit(); },200);
+      typeTimer=setTimeout(()=>{ if(isOpen()) submit(); },200);
     }
   });
 
   /* ---------- Enter ---------- */
   document.addEventListener("keydown",e=>{
     if(e.key!=="Enter"||e.isComposing) return;
-    if(e.target.tagName==="SELECT") return;
+    if(!turnin.hidden) return;   // let Enter submit the turn-in form normally
     e.preventDefault();
-    if(state.phase!=="asking"){ submit(); return; }
+    if(!isOpen()){ submit(); return; }
     const pr=current();
     if(pr.kind==="read"&&document.activeElement===ansX){ ansY.focus(); return; }
     submit();
   },true);
 
   checkBtn.addEventListener("click",submit);
-  document.getElementById("newRoundBtn").addEventListener("click",newRound);
-  document.getElementById("modeSel").addEventListener("change",e=>{ state.mode=e.target.value; newRound(); });
-  document.getElementById("stepSel").addEventListener("change",e=>{ state.stepMode=e.target.value; newRound(); });
-
-  newRound();
+  load();
+  state.problems=[makeProblem()]; state.idx=0;
+  startQuestion();
+  if(needsGoalPrompt()){ state.prompted=true; openTurnIn(); }
 })();
 </script>
 </body>
